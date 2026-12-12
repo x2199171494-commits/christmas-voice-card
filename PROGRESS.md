@@ -14,3 +14,5 @@
 ## 给 app 的 Day 1 英文进展帖（草稿，登录后粘贴）
 
 Day 1: Christmas Voice Card is alive locally. Starting point was two personal tools that had never met — a Colab SDXL image API and a local GPT-SoVITS cloned voice. Today I shipped the public-facing shell: blessing editor with 3 card styles and one-tap templates, spoken blessings (browser voice as fallback, cloned voice plugs in next), and shareable links where the recipient lands on a clean card view with one big "Hear your blessing" button. Next: public URL, first real recipients, then AI illustration.
+
+- 2026-12-12 late: v1.1 pushed to GitHub (x2199171494-commits/christmas-voice-card), GitHub Pages enabled by owner; verifying public URL.
