@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Voice Card — a card that speaks</title>
+<meta name="description" content="Write one Christmas blessing. Get a shareable card that reads it aloud.">
+<style>
+:root{--bg:#0d1b2e;--panel:#14273f;--ink:#f5efe2;--muted:#b9c4d4;--gold:#e8b64c;--red:#c8433c;--green:#2e7d5b}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 700px at 50% -10%,#1d3a5c,var(--bg));color:var(--ink);min-height:100vh}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+header{text-align:center;margin:18px 0 26px}h1{font-size:clamp(30px,5vw,52px);margin:0 0 8px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:17px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid #27405f;border-radius:16px;padding:22px}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #33506f;background:#0f2036;color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;font:inherit;font-size:16px;margin:16px 8px 0 0}
+.primary{background:var(--gold);color:#241a05;font-weight:bold}.ghost{background:transparent;color:var(--ink);border:1px solid #3a5878}
+.note{color:var(--muted);font-size:13px;line-height:1.55;margin-top:14px}
+.card{border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#12325a,#0d2440 62%,#e9eef5 62.2%,#f7f9fc);min-height:430px;position:relative;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card.cozy{background:linear-gradient(180deg,#3a1d2e,#57263a 62%,#f3e2d3 62.2%,#fbf2e7)}
+.card.forest{background:linear-gradient(180deg,#0e2c22,#174534 62%,#e6f0e8 62.2%,#f5faf5)}
+.moon{position:absolute;top:34px;right:44px;width:54px;height:54px;border-radius:50%;background:#f6e7bd;box-shadow:0 0 34px #f6e7bd88}
+.tree{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);font-size:118px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 32% 8%,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 22% 38%,#ffffffcc 50%,transparent 51%),radial-gradient(2px 2px at 68% 42%,#ffffffcc 50%,transparent 51%)}
+.cardText{position:absolute;left:26px;right:26px;bottom:26px;color:#20314a;text-align:center}
+.to{font-size:15px;color:#7a5a1e;letter-spacing:2px;text-transform:uppercase}
+.msg{font-size:clamp(20px,3vw,27px);line-height:1.45;margin:8px 0}
+.from{color:#5a6b80;font-size:15px}
+#status{min-height:22px;color:var(--gold);font-size:14px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎄 Christmas Voice Card</h1>
+<p class="sub">Write one blessing. Send a card that reads it aloud.</p>
+</header>
+<div class="grid" id="grid">
+<section class="panel" id="editor" aria-label="Create your card">
+<label for="to">For</label>
+<input id="to" maxlength="40" placeholder="e.g. Mom">
+<label for="msg">Your blessing (one or two sentences)</label>
+<textarea id="msg" maxlength="240" placeholder="Merry Christmas! Wishing you a warm winter and a bright new year."></textarea>
+<div class="note" id="count">0 / 240</div>
+<div>
+<button class="ghost preset" type="button">🎁 Warm &amp; classic</button>
+<button class="ghost preset" type="button">✨ Short &amp; bright</button>
+<button class="ghost preset" type="button">🕯️ Quiet &amp; grateful</button>
+</div>
+<label for="from">From</label>
+<input id="from" maxlength="40" placeholder="Your name">
+<label for="style">Card style</label>
+<select id="style">
+<option value="">Snowy Night</option>
+<option value="cozy">Cozy Hearth</option>
+<option value="forest">Pine Forest</option>
+</select>
+<button class="primary" id="play">▶ Hear it read aloud</button>
+<button class="ghost" id="share">Copy share link</button>
+<div id="status" role="status"></div>
+<p class="note">v1 note for testers: the illustration is a built-in scene and the voice uses your browser's speech voice. The AI illustration (SDXL) and cloned-voice (GPT-SoVITS) backends plug into this same page next — tell us which you'd want first.</p>
+</section>
+<section aria-label="Card preview" id="preview">
+<div id="recipientBar" hidden style="text-align:center;margin-bottom:16px">
+<p class="sub" style="margin-bottom:6px">Someone sent you a Christmas card 💌</p>
+<button class="primary" id="playBig">▶ Hear your blessing</button>
+<button class="ghost" id="makeOwn">Make your own card</button>
+<div id="statusBig" role="status" style="min-height:22px;color:var(--gold);font-size:14px;margin-top:10px"></div>
+</div>
+<div class="card" id="card">
+<div class="snow"></div><div class="moon"></div><div class="tree">🎄</div>
+<div class="cardText">
+<div class="to" id="cardTo">For someone special</div>
+<p class="msg" id="cardMsg">Merry Christmas! Wishing you a warm winter and a bright new year.</p>
+<div class="from" id="cardFrom">— with love</div>
+</div>
+</div>
+</section>
+</div>
+<footer>Built in 7 days for Merry Shipmas · Open build · Feedback welcome — what should change first?</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['to','msg','from','style'];
+const presets=[
+ "Merry Christmas! Wishing you a warm winter, good health, and a bright new year ahead.",
+ "Merry Christmas! May your holidays sparkle and your new year shine even brighter.",
+ "Merry Christmas. Thank you for being part of my year — wishing you peace, rest, and joy."];
+function render(){
+  $('cardTo').textContent=$('to').value?('For '+$('to').value):'For someone special';
+  $('cardMsg').textContent=$('msg').value||'Merry Christmas! Wishing you a warm winter and a bright new year.';
+  $('cardFrom').textContent=$('from').value?('— '+$('from').value):'— with love';
+  $('card').className='card '+$('style').value;
+  $('count').textContent=$('msg').value.length+' / 240';
+}
+fields.forEach(f=>$(f).addEventListener('input',render));
+document.querySelectorAll('.preset').forEach((b,i)=>b.onclick=()=>{$('msg').value=presets[i];render();});
+let recipient=false;
+function loadFromHash(){
+  if(!location.hash.startsWith('#c='))return;
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    fields.forEach(f=>{if(d[f])$(f).value=d[f]});recipient=true;}catch(e){}
+}
+loadFromHash();render();
+if(recipient){
+  $('editor').hidden=true;$('recipientBar').hidden=false;
+  $('grid').style.gridTemplateColumns='minmax(0,640px)';$('grid').style.justifyContent='center';
+}
+$('makeOwn').onclick=()=>{
+  recipient=false;history.replaceState(null,'',location.pathname);
+  $('editor').hidden=false;$('recipientBar').hidden=true;
+  $('grid').style.gridTemplateColumns='';$('grid').style.justifyContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+function speak(statusEl){
+  const text=$('cardMsg').textContent;
+  if(!('speechSynthesis' in window)){statusEl.textContent='This browser has no speech voice — try Chrome or Safari.';return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=/[\u4e00-\u9fff]/.test(text)?'zh-CN':'en-US';u.rate=.95;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
+  if(v)u.voice=v;
+  u.onend=()=>{statusEl.textContent='';};
+  u.onerror=()=>{statusEl.textContent='Speech was blocked — tap play once more.';};
+  speechSynthesis.speak(u);
+  statusEl.textContent='Reading your blessing aloud…';
+}
+$('play').onclick=()=>speak($('status'));
+$('playBig').onclick=()=>speak($('statusBig'));
+$('share').onclick=async()=>{
+  const d={};fields.forEach(f=>d[f]=$(f).value);
+  const link=location.href.split('#')[0]+'#c='+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  try{await navigator.clipboard.writeText(link);$('status').textContent='Share link copied — anyone opening it sees this card and can hear it read aloud.';}
+  catch(e){$('status').textContent=link;}
+};
+</script>
+</body>
+</html>
