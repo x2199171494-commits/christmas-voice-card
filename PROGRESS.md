@@ -32,3 +32,9 @@ Day 1: Christmas Voice Card is live — https://x2199171494-commits.github.io/ch
 ## 给 app 的 Day 4 英文进展帖（草稿，登录后直接粘贴）
 
 Day 4: the cloned voice is on the card — https://x2199171494-commits.github.io/christmas-voice-card/ I pre-generated a 6-second blessing in my local GPT-SoVITS cloned voice ("圣诞快乐！愿你这个冬天温暖明亮，新的一年平安顺遂。") and embedded it right into the page, so anyone can tap "Hear the cloned-voice sample" in both the editor and the recipient view — no extra files, no backend yet. Honest status: this is a fixed sample; reading any blessing in the cloned voice is still being wired in, and your own card still uses the browser voice for now. Next: get the card in front of real recipients and collect feedback, then AI illustration.
+
+## Day 5–6 · 2026-12-16（北京时间，用户批准后推送上线）
+
+- AI 插画接入（Day 5）：预生成雪夜圣诞树+金色月亮插画，约 80 KB 内嵌，三种样式换色调，祝福文字毛玻璃底板。非 Colab SDXL 出图，页面文案如实标注。
+- 英文克隆音色示例（Day 6）：模板本是英文、克隆示例此前只有中文；用同一 GPT-SoVITS 大肥鱼音色预生成英文祝福 "Merry Christmas! Wishing you a warm winter and a bright new year."（4.2 秒，MP3 34 KB 内嵌）。编辑区与收卡模式均有中/英两个示例按钮，互斥播放。JS 语法检查通过、内嵌音频与 MP3 原件逐字节一致、本地 HTTP 200（整页约 229 KB）。
+- 2026-12-16 用户批准插画+英文示例一并推送 GitHub Pages；上线实测后粘贴 Day 5/Day 6 进展帖。下一步：真实收卡人反馈 → 任意文本克隆朗读。
